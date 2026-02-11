@@ -58,8 +58,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(c -> {
                     featureSecurityRules.forEach(r -> r.configure(c));
                     c.anyRequest().authenticated();
-                }
-            )
+                })
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
             .exceptionHandling(c -> {
                 c.authenticationEntryPoint(
